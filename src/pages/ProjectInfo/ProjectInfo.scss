@@ -1,0 +1,144 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.case-hero {
+    padding-top: calc($gap-sm * 4);
+
+    &__caption {
+        font-family: $font-base-caption;
+        font-size: calc($font-size-sm * 2);
+        font-weight: 400;
+        margin-bottom: $spacing-4;
+    }
+
+    &__text {
+        font-size: calc($font-size-sm * 1.5);
+        font-weight: 500;
+    }
+
+    &__main {
+        padding-bottom: calc($gap-sm * 2);
+    }
+
+    @include media-up(lg) {
+        &__caption {
+            font-size: calc($font-size-sm * 3);
+        }
+
+        padding-top: calc($gap-sm * 10);
+    }
+
+    @include media-up(xxl) {
+        padding-top: calc($gap-sm * 20);
+    }
+}
+
+.project-brief {
+    display: block;
+    padding: calc($gap-md * 2.5) 0;
+
+    &__container {
+        @include flexColumn;
+    }
+
+    &__about,
+    &__summary {
+        display: block;
+        width: 100%;
+        margin-bottom: $gap-xl;
+    }
+
+    &__about {
+        font-size: $font-size-lg;
+    }
+
+    &__title {
+        font-family: $font-base-caption;
+        font-size: calc($font-size-base * 1.5);
+        font-weight: 500;
+        margin-bottom: $gap-lg;
+    }
+
+    @include media-up(md) {
+        padding: calc($gap-md * 5) 0;
+
+        &__container {
+            @include flexRow;
+            gap: 4rem;
+        }
+
+        &__summary {
+            flex: 1.5;
+            min-width: 0;
+        }
+
+        &__about {
+            flex: 3;
+            min-width: 0;
+        }
+
+        &__title {
+            font-size: calc($font-size-base * 2.0);
+
+        }
+    }
+}
+
+.project-summary {
+    display: block;
+
+    &__row {
+        position: relative;
+
+        &:not(:last-child) {
+            margin-bottom: $gap-lg;
+        }
+    }
+
+    &__label,
+    &__value {
+        margin-bottom: $gap-sm;
+    }
+
+    &__label {
+        font-size: $font-size-md;
+    }
+    &__value {
+        font-size: $font-size-lg;
+    }
+
+    &__label {
+        font-family: $font-base-caption;
+        color: $gray-600;
+    }
+
+    &__tag {
+        @include flexRow;
+
+        .tag {
+            margin-bottom: $gap-md;
+
+            &:not(:last-child) {
+                margin-right: $gap-md;
+            }
+        }
+    }
+}
+
+.screens {
+    &__title {
+        font-family: $font-base-caption;
+        font-size: calc($font-size-base * 1.5);
+        font-weight: 500;
+        margin-bottom: $gap-lg;
+    }
+
+    @include media-up(md) {
+        font-size: calc($font-size-base * 2.0);
+    }
+}
+
+.screens-thumbnail {
+    display: block;
+    margin-bottom: $gap-md;
+}

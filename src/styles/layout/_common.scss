@@ -1,0 +1,90 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.row {
+    @include flexRow;
+    flex-wrap: wrap;
+    margin-left: calc(-1 * $spacing-2);
+    margin-right: calc(-1 * $spacing-2);
+}
+
+.row>* {
+    padding-left: $spacing-2;
+    padding-right: $spacing-2;
+}
+
+.d-block {
+    display: block;
+}
+
+.container-fluid {
+    width: 100%;
+    margin-inline: auto;
+    box-sizing: border-box;
+
+    @include containerSpacing($breakpoint-xs, $spacing-5);
+
+    @include media-up(lg) {
+        @include containerSpacing($breakpoint-lg, $spacing-10);
+    }
+}
+
+.container {
+    position: relative;
+    margin-inline: auto;
+    padding-right: $gap-sm;
+    padding-left: $gap-sm;
+    width: 100%;
+
+    @include media-up(sm) {
+        max-width: $container-sm;
+    }
+
+    @include media-up(md) {
+        max-width: $container-md;
+    }
+
+    @include media-up(lg) {
+        max-width: $container-lg;
+    }
+
+    @include media-up(xl) {
+        max-width: $container-xl;
+    }
+
+    @include media-up(xxl) {
+        max-width: $container-xxl;
+    }
+}
+
+.section-content {
+    display: block;
+
+    &__title {
+        font-family: $font-base-caption;
+        font-weight: 400;
+        font-size: $font-size-lg;
+        letter-spacing: 0px;
+        margin-bottom: 0
+    }
+
+    &__group {
+        @include flexRow;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $gap-lg;
+    }
+
+    @include media-up(md) {
+        &__title {
+            font-size: calc($font-size-lg * 1.25);
+            letter-spacing: 0px;
+        }
+    }
+
+    @include media-up(lg) {
+        &__title {
+            font-size: calc($font-size-lg * 2);
+        }
+    }
+}

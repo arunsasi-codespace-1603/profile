@@ -1,0 +1,103 @@
+{
+    "profile": {
+        "name": "Arun Sasi",
+        "title": "UI Developer",
+        "location": "Kerala, India",
+        "profileImage": "https://picsum.org/seed/car/600/720.jpg",
+        "availability": "Available for opportunities"
+    },
+    "intro": {
+        "label": "Info",
+        "heading": "Transforming ideas into timeless digital experiences.",
+        "paragraphs": [
+            "I'm a UI Developer passionate about crafting thoughtful digital experiences that combine aesthetics, usability, and functionality.",
+            "I enjoy turning design concepts into responsive, accessible, and engaging websites using modern frontend technologies.",
+            "My approach combines attention to detail, clean code, and a curiosity for exploring new ways to make the web more interactive.",
+            "From refined interfaces to immersive web experiences, I aim to create digital products that are meaningful, intuitive, and memorable."
+        ]
+    },
+    "experience": {
+        "label": "Work Experience",
+        "items": [
+            {
+                "id": 1,
+                "company": "Webcastle Media",
+                "role": "UI Developer",
+                "period": "Previous",
+                "location": "India",
+                "description": [
+                    "Developed responsive user interfaces for websites and e-commerce platforms.",
+                    "Worked with HTML, CSS, SCSS, JavaScript, and Bootstrap to create consistent web experiences."
+                ],
+                "technologies": [
+                    "HTML",
+                    "CSS",
+                    "SCSS",
+                    "JavaScript",
+                    "Bootstrap"
+                ],
+                "logo": "/images/companies/webcastle.svg",
+                "url": ""
+            },
+            {
+                "id": 2,
+                "company": "Personal Projects",
+                "role": "Creative Frontend Developer",
+                "period": "Present",
+                "location": "Independent",
+                "description": [
+                    "Building interactive web projects to explore modern frontend development, motion, and visual storytelling.",
+                    "Experimenting with React, Three.js, GSAP, and reusable UI components."
+                ],
+                "technologies": [
+                    "React",
+                    "JavaScript",
+                    "Three.js",
+                    "GSAP",
+                    "SCSS"
+                ],
+                "logo": "",
+                "url": ""
+            }
+        ]
+    },
+    "clients": {
+        "label": "Selected Projects",
+        "items": [
+            {
+                "id": 1,
+                "name": "Goldzouq",
+                "logo": "/images/clients/goldzouq.svg",
+                "url": "https://goldzouq.com"
+            },
+            {
+                "id": 2,
+                "name": "Impex Appliances",
+                "logo": "/images/clients/impex.svg",
+                "url": "https://impexappliances.com"
+            },
+            {
+                "id": 3,
+                "name": "Insight Lightings",
+                "logo": "/images/clients/insight.svg",
+                "url": "https://insightlightings.com"
+            }
+        ]
+    },
+    "contact": {
+        "heading": "Connect, collaborate,\nor just say hello.",
+        "email": "your.email@example.com",
+        "socialLinks": [
+            {
+                "id": 1,
+                "name": "LinkedIn",
+                "url": "https://www.linkedin.com/"
+            },
+            {
+                "id": 2,
+                "name": "GitHub",
+                "url": "https://github.com/"
+            }
+        ]
+    }
+}

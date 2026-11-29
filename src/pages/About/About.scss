@@ -1,0 +1,227 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.about-header {
+    padding: calc($gap-sm * 5) 0;
+
+    &__container {
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    &__title {
+        font-size: calc($font-size-md * 2);
+        font-family: $font-base-caption;
+        font-weight: 400;
+        margin-bottom: $gap-lg;
+
+        span {
+            display: unset;
+        }
+    }
+
+    &__para {
+        font-size: calc($font-size-sm * 1.5);
+        color: $gray-800;
+        line-height: $line-height-relaxed;
+    }
+
+    @include media-up(sm) {
+        padding: calc($gap-sm * 10) 0;
+
+        &__container {
+            max-width: 600px
+        }
+
+        &__title {
+            font-size: calc($font-size-md * 3.2);
+
+            span {
+                display: block;
+            }
+        }
+    }
+
+    @include media-up(lg) {
+        padding: calc($gap-sm * 15) 0;
+
+        &__container {
+            max-width: 991px
+        }
+
+        &__title {
+            font-size: calc($font-size-md * 5);
+
+            span {
+                display: block;
+            }
+        }
+    }
+}
+
+.profile {
+    position: relative;
+    padding-bottom: $spacing-10;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+    &__container {
+        @include flexColumn;
+        gap: 2rem; // Gap between image and description
+    }
+
+    &__image,
+    &__desc {
+        width: 100%;
+        display: block;
+        margin-bottom: $gap-md;
+    }
+
+    @include media-up(md) {
+        padding-bottom: $spacing-20;
+
+        &__container {
+            @include flexRow;
+            gap: 3rem; // Horizontal gap on large screens
+        }
+
+        &__image {
+            width: 60%;
+        }
+
+        &__desc {
+            @include flexColumn;
+            width: calc(40% - 3rem);
+            justify-content: flex-end;
+            font-size: $font-size-lg;
+            padding-bottom: $gap-xl;
+        }
+    }
+}
+
+.text-indent {
+    text-indent: 4em;
+}
+
+.experiance-block {
+    padding: 4rem 0;
+
+    &__heading {
+        margin-bottom: $gap-lg;
+    }
+
+    &__container {
+        width: 100%;
+        display: block;
+    }
+
+    &__left,
+    &__right {
+        width: 100%;
+        margin-bottom: 2rem;
+        padding: 0 $gap-sm;
+    }
+
+    &__content {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--color-dark-3);
+        font-weight: 500;
+    }
+
+    @media(min-width:992px) {
+        &__container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        &__left {
+            width: 35%;
+        }
+
+        &__right {
+            width: 50%;
+        }
+    }
+}
+
+.experiance-list {
+    position: relative;
+
+    &:not(:last-child) {
+        margin-bottom: $gap-md
+    }
+
+    &__group {
+        @include flexRow;
+        gap: 1rem;
+    }
+
+    &__logo {
+        width: $spacing-20;
+        height: $spacing-20;
+        background-color: #f2f2f2;
+        border-radius: 0.25rem;
+        flex: none;
+        padding: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__content {
+        flex-grow: 1;
+
+        .name {
+            font-family: $font-base-caption;
+            font-size: $font-size-xl;
+            margin-bottom: $gap-sm;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+        .position {
+            font-size: $font-size-md;
+            color: $gray-600;
+            font-weight: $font-weight-medium;
+        }
+
+        .data-main,
+        .data-year {
+            display: block;
+            margin-bottom: $gap-sm;
+        }
+
+        .data-year {
+            font-family: $font-base-caption;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            line-height: normal;
+        }
+    }
+
+    &__desc {
+        width: 100%;
+        display: block;
+        font-size: $font-size-sm;
+        color: $gray-600;
+        padding-top: $gap-md;
+        margin-bottom: $gap-sm;
+    }
+
+    @include media-up(sm) {
+        &__content {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .data-year {
+            order: 2;
+        }
+
+        .data-main {
+            order: 1;
+            flex-grow: 1;
+        }
+    }
+}

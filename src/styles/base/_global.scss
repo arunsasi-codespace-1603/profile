@@ -1,0 +1,341 @@
+@use "../abstracts/variables" as *;
+
+// ========================================
+// Base Typography
+// ========================================
+
+body {
+    font-family: $font-base;
+    font-size: $font-size-base;
+    font-weight: $font-weight-normal;
+    line-height: $line-height-base;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+// ========================================
+// Headings
+// ========================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    margin-bottom: $gap-md;
+    font-family: $font-base;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-heading;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: $h1-font-size;
+}
+
+h2 {
+    font-size: $h2-font-size;
+}
+
+h3 {
+    font-size: $h3-font-size;
+}
+
+h4 {
+    font-size: $h4-font-size;
+}
+
+h5 {
+    font-size: $h5-font-size;
+}
+
+h6 {
+    font-size: $h6-font-size;
+}
+
+// ========================================
+// Paragraphs
+// ========================================
+
+p {
+    margin-top: 0;
+    margin-bottom: $gap-md;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+// ========================================
+// Links
+// ========================================
+
+a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+}
+
+// ========================================
+// Text Elements
+// ========================================
+
+strong,
+b {
+    font-weight: $font-weight-bold;
+}
+
+small {
+    font-size: $font-size-sm;
+}
+
+mark {
+    padding: 0.1em 0.25em;
+}
+
+sub,
+sup {
+    position: relative;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: baseline;
+}
+
+sup {
+    top: -0.5em;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+// ========================================
+// Lists
+// ========================================
+
+ul,
+ol {
+    margin-top: 0;
+    margin-bottom: $gap-md;
+    padding-left: 1.5em;
+}
+
+li {
+    line-height: inherit;
+}
+
+li+li {
+    margin-top: $gap-xs;
+}
+
+// ========================================
+// Quotes
+// ========================================
+
+blockquote {
+    margin: 0 0 $gap-md;
+    padding-left: $gap-md;
+    border-left: 3px solid currentColor;
+}
+
+// ========================================
+// Horizontal Rule
+// ========================================
+
+hr {
+    margin: $gap-lg 0;
+    border: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.2;
+}
+
+// ========================================
+// Selection
+// ========================================
+
+::selection {
+    color: inherit;
+    background-color: rgba(127, 127, 127, 0.25);
+}
+
+// ========================================
+// Images & Media
+// ========================================
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+img {
+    font-style: italic;
+    vertical-align: middle;
+}
+
+picture {
+    display: block;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+// ========================================
+// Figures & Captions
+// ========================================
+
+figure {
+    margin: 0 0 $gap-md;
+}
+
+figcaption {
+    margin-top: $gap-sm;
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+}
+
+// ========================================
+// Blockquotes & Quotes
+// ========================================
+
+blockquote {
+    margin: 0 0 $gap-md;
+    padding-left: $gap-md;
+    border-left: 3px solid currentColor;
+}
+
+blockquote p {
+    margin-bottom: $gap-sm;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+q {
+    quotes: auto;
+}
+
+// ========================================
+// Code & Preformatted Text
+// ========================================
+
+code,
+kbd,
+samp,
+pre {
+    font-family: $font-base-caption;
+    font-size: 0.875em;
+}
+
+pre {
+    max-width: 100%;
+    margin: 0 0 $gap-md;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+pre code {
+    font-size: inherit;
+}
+
+// ========================================
+// Tables
+// ========================================
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: $gap-sm;
+    text-align: left;
+    vertical-align: top;
+}
+
+// ========================================
+// Forms & Interactive Elements
+// ========================================
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;
+}
+
+// ========================================
+// Accessibility & Miscellaneous
+// ========================================
+
+[hidden] {
+    display: none !important;
+}
+
+abbr[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+}
+
+address {
+    margin-bottom: $gap-md;
+    font-style: normal;
+}
+
+del,
+s {
+    text-decoration: line-through;
+}
+
+ins,
+u {
+    text-decoration: underline;
+}
+
+details>summary {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}

@@ -1,0 +1,17 @@
+[
+    {
+        "id": "work",
+        "label": "Work",
+        "path": "/"
+    },
+    {
+        "id": "about",
+        "label": "About",
+        "path": "/about"
+    },
+    {
+        "id": "playground",
+        "label": "Playground",
+        "path": "/playground"
+    }
+]

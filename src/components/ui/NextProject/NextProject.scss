@@ -1,0 +1,111 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.next-project {
+    position: relative;
+    display: block;
+    padding: calc($gap-md * 4) 0;
+
+    &__container {
+        @include flexColumn;
+    }
+
+    &__title {
+        font-family: $font-base-caption;
+        font-weight: 500;
+        font-size: $font-size-lg;
+        letter-spacing: 0px;
+        margin-bottom: $spacing-4;
+    }
+
+    &__media {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    &__thumbnail {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    @include media-up(md) {
+        &__title {
+            font-size: calc($font-size-lg * 1.25);
+            letter-spacing: 0px;
+        }
+
+        &__overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: $gap-lg;
+        }
+    }
+
+    @include media-up(lg) {
+        &__title {
+            font-size: calc($font-size-lg * 2);
+        }
+    }
+}
+
+.next-project-card {
+    background-color: #fff;
+    width: 100%;
+    padding: $gap-lg ;
+
+    &__year {
+        font-family: $font-base-caption;
+        font-size: $font-size-lg;
+        margin-bottom: $gap-sm;
+    }
+
+    &__title {
+        font-family: $font-base-caption;
+        font-size: calc($font-size-base * 1.5);
+        margin-bottom: $gap-sm;
+        font-weight: 500;
+    }
+
+    &__desc {
+        padding: $gap-sm 0;
+        font-size: $font-size-sm;
+    }
+
+    @include flexColumn;
+
+    @include media-up(sm) {
+        position: absolute;
+        right: 2rem;
+        bottom: 2rem;
+        width: 100%;
+        max-width: 250px;
+        //padding: calc($gap-sm * 10) $gap-lg $gap-lg;
+
+    }
+
+    @include media-up(md) {
+        max-width: 400px;
+        padding: calc($gap-sm * 10) $gap-lg $gap-lg;
+
+        &__title {
+            font-size: calc($font-size-base * 1.5);
+            margin-bottom: $gap-xl;
+        }
+
+        &__desc {
+            padding: $gap-lg 0;
+            font-size: $font-size-md;
+            line-height: $line-height-relaxed;
+        }
+
+    }
+}
+
+.button-view-project {
+    font-size: $font-size-lg;
+}

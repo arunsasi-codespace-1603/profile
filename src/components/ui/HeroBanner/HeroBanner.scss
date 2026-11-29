@@ -1,0 +1,147 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.hero-banner {
+    position: relative;
+    padding-bottom: $gap-xl;
+    font-weight: $font-weight-normal;
+
+    &__container {
+        padding: $gap-lg 0;
+        min-height: 80dvh;
+        //background-color: plum;
+        @include flexColumn;
+        justify-content: flex-end;
+    }
+
+    &__caption {
+        width: 100%;
+        display: block;
+        // background-color: green;
+    }
+
+    &__content {
+        width: 100%;
+        display: block;
+        font-size: $font-size-md;
+
+        p {
+            display: block;
+            margin-bottom: $spacing-3;
+        }
+    }
+
+    &__title {
+        // font-size: 18vw;
+        font-family: $font-base-caption;
+        text-transform: uppercase;
+        font-size: $hero-title-clamp;
+        font-weight: $font-weight-normal;
+        line-height: $line-height-negative;
+        margin-bottom: $gap-lg;
+        letter-spacing: -2px;
+    }
+
+    @include media-up(md) {
+        &__container {
+            @include flexRow;
+            justify-content: flex-start;
+            gap: 2rem;
+        }
+
+        &__caption {
+            width: 55%;
+            align-self: flex-end;
+        }
+
+        &__content {
+            width: 40%;
+            padding-top: calc($gap-lg *4);
+        }
+    }
+
+    @include media-up(lg) {
+        &__container {
+            @include flexRow;
+            justify-content: flex-start;
+            gap: 2rem;
+        }
+
+        &__caption {
+            width: 55%;
+        }
+
+        &__content {
+            font-size: $font-size-lg;
+            width: 30%;
+            padding-top: calc($gap-lg * 8);
+        }
+    }
+
+    @include media-up(lg) {}
+}
+
+.hero-bottom {
+    position: relative;
+    padding: $gap-md 0;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+
+    &__container {
+        @include flexRow;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+}
+
+.status-indicator {
+    display: flex;
+    margin-bottom: $gap-lg;
+    position: relative;
+    gap: 0.5rem;
+    font-size: $font-size-sm;
+
+    &__bullet {
+        width: 1.5rem;
+        //background-color: red;
+        display: block;
+        position: relative;
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: $success;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 10;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: $success;
+                border-radius: 50%;
+                animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+                z-index: 1;
+            }
+        }
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}

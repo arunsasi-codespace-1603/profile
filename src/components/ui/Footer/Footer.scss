@@ -1,0 +1,100 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.footer-block {
+    padding: $gap-lg 0 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+    &__container {
+        @include flexColumn;
+        padding-bottom: $gap-lg;
+    }
+
+    &__title {
+        font-family: $font-base-caption;
+        font-weight: 500;
+        line-height: $line-height-base;
+        margin-bottom: $gap-md;
+    }
+
+    &__column-right,
+    &__column-left {
+        margin-bottom: $gap-md
+    }
+
+    @include media-up(sm) {
+        &__container {
+            @include flexRow;
+            justify-content: flex-end;
+        }
+
+        &__column-right,
+        &__column-left {
+            width: 50%;
+        }
+
+        &__column-right {
+            padding-left: $gap-lg;
+        }
+    }
+
+    @include media-up(lg) {
+        padding: calc($gap-lg * 4) 0 0;
+
+        &__container {
+            padding-bottom: calc($gap-lg * 4);
+        }
+
+        &__column-right {
+            width: 30%;
+            padding: 0 $gap-lg;
+        }
+
+        &__column-left {
+            width: 50%;
+            padding: 0 $gap-lg;
+        }
+
+        &__title {
+            font-size: calc($font-size-md * 1.5);
+        }
+    }
+
+    @include media-up(xxl) {
+        &__title {
+            font-size: calc($font-size-lg * 2);
+        }
+    }
+}
+
+.social-media {
+    background-color: aqua;
+
+    &__title {
+        margin-bottom: $gap-md;
+        font-size: $font-size-md;
+    }
+
+    &__link {
+        font-size: $font-size-sm;
+
+        &:not(:last-child) {
+            margin-bottom: $gap-md;
+        }
+    }
+}
+
+.copy-right {
+    padding: $gap-md 0;
+    font-size: $font-size-sm;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+    &__container {
+        text-transform: capitalize;
+    }
+}
+
+.button-start-project {
+    font-size: calc($font-size-base * 2);
+    color: $gray-600;
+}

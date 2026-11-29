@@ -1,0 +1,92 @@
+@use "./variables" as *;
+
+// Min-width breakpoint
+@mixin media-up($breakpoint) {
+    @if $breakpoint ==sm {
+        @media (min-width: $breakpoint-sm) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==md {
+        @media (min-width: $breakpoint-md) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==lg {
+        @media (min-width: $breakpoint-lg) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==xl {
+        @media (min-width: $breakpoint-xl) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==xxl {
+        @media (min-width: $breakpoint-xxl) {
+            @content;
+        }
+    }
+
+    @else {
+        @error "Unknown breakpoint: #{$breakpoint}";
+    }
+}
+
+// Max-width breakpoint
+@mixin media-down($breakpoint) {
+    @if $breakpoint ==sm {
+        @media (max-width: 575.98px) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==md {
+        @media (max-width: 767.98px) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==lg {
+        @media (max-width: 991.98px) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==xl {
+        @media (max-width: 1199.98px) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==xxl {
+        @media (max-width: 1399.98px) {
+            @content;
+        }
+    }
+
+    @else {
+        @error "Unknown breakpoint: #{$breakpoint}";
+    }
+}
+
+@mixin flexRow {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+@mixin flexColumn {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+@mixin containerSpacing($max-width: $container-xxl,
+    $gutter: $container-padding-x) {  
+    padding-inline: $gutter;
+}

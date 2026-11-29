@@ -1,0 +1,131 @@
+[
+    {
+        "id": "ecommerce-dashboard",
+        "title": "E-Commerce Analytics Dashboard",
+        "shortDescription": "Real-time sales tracking, inventory alerts, and order management panel.",
+        "fullDescription": "Built a responsive admin dashboard for online sellers to monitor daily revenue, filter orders by status, and track low-stock products in real time.",
+        "category": "Full Stack",
+        "featured": true,
+        "company": "Apple INC",
+        "techStack": [
+            "React",
+            "Tailwind CSS",
+            "Node.js",
+            "MongoDB"
+        ],
+        "image": "https://picsum.org/seed/car/1920/1080.jpg",
+        "screenShots": [
+            "https://picsum.org/1920/1080.jpg?category=architecture",
+            "https://picsum.org/1920/1080.jpg?category=transport"
+        ],
+        "liveUrl": "https://your-demo-link.vercel.app",
+        "githubUrl": "https://github.com/yourusername/ecommerce-dashboard",
+        "year": "2026"
+    },
+    {
+        "id": "task-flow-app",
+        "title": "TaskFlow Kanban Board",
+        "shortDescription": "Drag-and-drop task manager with priority tags and local persistence.",
+        "fullDescription": "A lightweight productivity board supporting custom columns, deadline badges, keyboard shortcuts, and automatic browser storage sync.",
+        "category": "Frontend",
+        "featured": true,
+        "company": "Google INC",
+        "techStack": [
+            "React",
+            "React Router",
+            "CSS Modules"
+        ],
+        "image": "https://picsum.org/seed/app/1920/1080.jpg",
+        "screenShots": [
+            "https://picsum.org/1920/1080.jpg?category=architecture",
+            "https://picsum.org/1920/1080.jpg?category=transport"
+        ],
+        "liveUrl": "https://your-taskflow-demo.vercel.app",
+        "githubUrl": "https://github.com/yourusername/task-flow",
+        "year": "2026"
+    },
+    {
+        "id": "weather-pulse",
+        "title": "WeatherPulse Forecast App",
+        "shortDescription": "7-day weather forecasts and air quality index lookup by city.",
+        "fullDescription": "Integrates live meteorological data with hourly temperature charts, UV index warnings, and saved favorite locations.",
+        "category": "Frontend",
+        "featured": false,
+        "company": "Tesla Cop",
+        "techStack": [
+            "React",
+            "REST API",
+            "Chart.js"
+        ],
+        "image": "https://picsum.org/seed/website/1920/1080.jpg",
+        "liveUrl": "https://your-weather-demo.vercel.app",
+        "githubUrl": "https://github.com/yourusername/weather-pulse",
+        "year": "2025"
+    },
+    {
+        "id": "dev-notes-markdown",
+        "title": "DevNotes Markdown Workspace",
+        "shortDescription": "Split-pane markdown editor with live preview, tags, and instant search.",
+        "fullDescription": "Created a fast note-taking workspace for developers with syntax-highlighted code blocks, tag filtering, and exportable markdown files.",
+        "category": "Frontend",
+        "featured": true,
+        "company": "Figma Inc",
+        "techStack": [
+            "React",
+            "TypeScript",
+            "Tailwind CSS"
+        ],
+        "image": "https://picsum.org/seed/mobile/1920/1080.jpg",
+        "screenShots": [
+            "https://picsum.org/1920/1080.jpg?category=architecture",
+            "https://picsum.org/1920/1080.jpg?category=transport"
+        ],
+        "liveUrl": "https://your-devnotes-demo.vercel.app",
+        "githubUrl": "https://github.com/yourusername/dev-notes",
+        "year": "2026"
+    },
+    {
+        "id": "split-expense-tracker",
+        "title": "SplitWise Group Expense App",
+        "shortDescription": "Shared trip and flatmate expense splitter with automatic settlement math.",
+        "fullDescription": "Helps groups log shared bills, calculate who owes whom with minimal transfers, and export expense summaries.",
+        "category": "Full Stack",
+        "featured": false,
+        "company": "Android",
+        "techStack": [
+            "React",
+            "Express",
+            "PostgreSQL"
+        ],
+        "image": "https://picsum.org/seed/beach/1920/1080.jpg",
+        "screenShots": [
+            "https://picsum.org/1920/1080.jpg?category=architecture",
+            "https://picsum.org/1920/1080.jpg?category=transport"
+        ],
+        "liveUrl": "https://your-expense-demo.vercel.app",
+        "githubUrl": "https://github.com/yourusername/split-expense",
+        "year": "2025"
+    },
+    {
+        "id": "design-system-kit",
+        "title": "Accessible UI Component Kit",
+        "shortDescription": "Keyboard-navigable buttons, modals, tabs, and form primitives.",
+        "fullDescription": "Designed and built a reusable UI component library focused on ARIA accessibility, focus management, and dark/light theme tokens.",
+        "category": "UI/UX & Frontend",
+        "featured": false,
+        "company": "React",
+        "techStack": [
+            "React",
+            "CSS Variables",
+            "ARIA"
+        ],
+        "image": "https://picsum.org/seed/sunset/1920/1080.jpg",
+        "screenShots": [
+            "https://picsum.org/1920/1080.jpg?category=architecture",
+            "https://picsum.org/1920/1080.jpg?category=transport"
+        ],
+        "liveUrl": "https://your-uikit-demo.vercel.app",
+        "githubUrl": "https://github.com/yourusername/ui-component-kit",
+        "year": "2025"
+    }
+]

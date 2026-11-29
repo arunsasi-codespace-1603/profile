@@ -1,0 +1,30 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.section-projects {
+    display: block;
+    position: relative;
+    padding: calc($gap-md * 3) 0;
+
+    @include media-up(lg) {
+        padding: calc($gap-md * 6) 0;
+    }
+}
+
+.button-all-projects {
+    font-size: $font-size-md;
+}
+
+.project-list {
+    position: relative;
+
+    &__column {
+        width: 100%;
+    }
+
+    @include media-up(sm) {
+        &__column {
+            width: calc(100% / 2);
+        }
+    }
+}
