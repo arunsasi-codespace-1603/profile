@@ -26,14 +26,14 @@ vec2 coverUV(vec2 uv, vec2 resolution, vec2 imageSize) {
 }
 
 void main() {
-    // Image coordinates
+    // Calculate image coordinates
     vec2 uv = coverUV(
         vUv,
         uResolution,
         uImageSize
     );
 
-    // Aspect ratio correction
+    // Correct cursor distance for aspect ratio
     vec2 aspect = vec2(
         uResolution.x / uResolution.y,
         1.0
@@ -78,63 +78,24 @@ void main() {
         cos(uv.x * 9.0 - uTime * 0.7)
     ) * influence * 0.004;
 
+    // Apply distortion
     vec2 distortedUV = uv + displacement;
 
-    // Chromatic refraction
-    float chroma = influence * 0.0025;
-
-    float red = texture2D(
-        uTexture,
-        distortedUV + vec2(chroma, 0.0)
-    ).r;
-
-    float green = texture2D(
-        uTexture,
-        distortedUV
-    ).g;
-
-    float blue = texture2D(
-        uTexture,
-        distortedUV - vec2(chroma, 0.0)
-    ).b;
-
-    vec3 color = vec3(red, green, blue);
-
-    // Cinematic contrast
-    color = (color - 0.5) * 1.08 + 0.5;
-
-    // Warm color grading
-    color.r *= 1.04;
-    color.g *= 1.01;
-    color.b *= 0.96;
-
-    // Warm highlights
-    float luminance = dot(
-        color,
-        vec3(0.299, 0.587, 0.114)
+    // Prevent sampling beyond image boundaries
+    vec2 finalUV = clamp(
+        distortedUV,
+        vec2(0.001),
+        vec2(0.999)
     );
 
-    float highlights = smoothstep(
-        0.45,
-        0.95,
-        luminance
+    // Sample original image without color alterations
+    vec4 color = texture2D(
+        uTexture,
+        finalUV
     );
 
-    color.r += highlights * 0.02;
-    color.g += highlights * 0.006;
-
-    // Subtle vignette
-    vec2 centeredUV = vUv - 0.5;
-
-    float vignette = 1.0 - dot(
-        centeredUV,
-        centeredUV
-    ) * 0.35;
-
-    color *= vignette;
-
-    // Final output
-    gl_FragColor = vec4(color, 1.0);
+    // Preserve original image colors
+    gl_FragColor = vec4(color.rgb, 1.0);
 
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

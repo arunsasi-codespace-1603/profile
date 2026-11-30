@@ -115,13 +115,20 @@
         padding: $gap-sm 0;
         font-size: calc($font-size-base * 2);
         font-weight: $font-weight-normal;
+        position: relative;
+    }
+
+    &__count {
+        position: absolute;
+        top: -0.5rem;
+        font-size: $font-size-xs;
     }
 
     @include media-up(md) {
         @include flexRow;
 
         &__item {
-            padding: 0 $gap-lg;
+            padding: 0 $gap-xl;
             font-size: $font-size-sm;
             line-height: 1.5rem;
         }

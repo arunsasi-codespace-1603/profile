@@ -1,13 +1,39 @@
-import "./Navbar.scss";
-import { Grip, X } from "lucide-react";
-import menus from "../../../data/menu.json";
 
+import "./Navbar.scss";
+
+import { useEffect, useState } from "react";
+import { Grip, X } from "lucide-react";
 import { Link } from "react-router";
-import { useState } from "react";
+
+import {
+    fetchMenus,
+    fetchProjects,
+} from "../../../services/api";
+
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [menus, setMenus] = useState([]);
+    const [projectCount, setProjectCount] = useState(0);
 
-    const menuToggler = () => {
+    useEffect(() => {
+        const loadNavbarData = async () => {
+            try {
+                const [menuData, projectData] = await Promise.all([
+                    fetchMenus(),
+                    fetchProjects(),
+                ]);
+
+                setMenus(menuData);
+                setProjectCount(projectData.length);
+            } catch (error) {
+                console.error("Error fetching navbar data:", error);
+            }
+        };
+
+        loadNavbarData();
+    }, []);
+
+    const toggleMenu = () => {
         setIsMenuOpen((prev) => !prev);
     };
 
@@ -15,40 +41,68 @@ const Navbar = () => {
         <nav className={`navbar ${isMenuOpen ? "navbar--open" : ""}`}>
             <div className="container-fluid">
                 <div className="navbar__container">
-
                     <button
                         type="button"
                         className="btn button-menu-toggler"
-                        onClick={menuToggler}>
+                        onClick={toggleMenu}
+                        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMenuOpen}
+                    >
                         {isMenuOpen ? <X /> : <Grip />}
                     </button>
-                    <a href="/" className="navbar__logo">
+
+                    <Link to="/" className="navbar__logo">
                         Arun Sasi
-                    </a>
+                    </Link>
 
                     <div className="navbar__wrapper">
                         <div className="menu-list">
                             {menus.map((menu) => (
                                 <div
                                     key={menu.id}
-                                    className="menu-list__item">
-                                    <Link
-                                        to={menu.path}
-                                        className="hover-link menu-list__link">
-                                        {menu.label}
-                                    </Link>
+                                    className="menu-list__item"
+                                >
+                                    {menu.slug === "play-ground" ? (
+                                        <a
+                                            href={menu.path}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="hover-link menu-list__link"
+                                        >
+                                            {menu.label}
+                                        </a>
+                                    ) : (
+                                        <Link
+                                            to={menu.path}
+                                            className="hover-link menu-list__link"
+                                        >
+                                            {menu.label}
+
+                                            {menu.slug === "works" && (
+                                                <span className="menu-list__count">
+                                                    (
+                                                    {String(projectCount).padStart(2, "0")}
+                                                    )
+                                                </span>
+                                            )}
+                                        </Link>
+                                    )}
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    <div className={`hover-link button-nav-connect ${isMenuOpen ? "hide" : ""}`}>
+                    <Link
+                        to="/contact"
+                        className={`hover-link button-nav-connect ${isMenuOpen ? "hide" : ""
+                            }`}
+                    >
                         Let's Connect
-                    </div>
-
+                    </Link>
                 </div>
             </div>
         </nav>
     );
 };
+
 export default Navbar;

@@ -1,0 +1,159 @@
+{
+  "menu": [
+    {
+      "id": 1,
+      "slug": "works",
+      "label": "Works",
+      "path": "/works"
+    },
+    {
+      "id": 2,
+      "slug": "about",
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "id": 3,
+      "slug": "play-ground",
+      "label": "Playground",
+      "path": "https://github.com/arunsasi-codespace-1603/"
+    }
+  ],
+  "heroBanner": {
+    "availability": "Open to opportunities",
+    "headline": [
+      "FRONTEND",
+      "DEVELOPER"
+    ],
+    "description": "I develop responsive, user-focused websites with a strong emphasis on frontend architecture, reusable components, and interactive details that deliver consistent experiences across devices.",
+    "location": "Based in India [Kerala]"
+  },
+  "profile": {
+    "name": "Arun Sasi",
+    "jobTitle": "UI / Frontend Developer",
+    "headline": "Transforming ideas into timeless digital experiences.",
+    "introduction": "I design and develop responsive, user-friendly websites by combining thoughtful visual design with clean frontend development.",
+    "profileImage": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796036274/Dramatic_Monochrome_Bearded_Portrait.png",
+    "profileDescription": "I'm a UI / Frontend Developer passionate about translating design concepts into engaging digital experiences, with a focus on responsive layouts, reusable components and interactive details.",
+    "experienceDescription": [
+      "Each project helps me refine my approach to UI development, from improving code quality and exploring interactive details to collaborating with designers and stakeholders. I strive to create polished digital experiences that prioritise user needs, enhance usability, and deliver customer satisfaction."
+    ],
+    "email": "",
+    "location": "Kerala, India",
+    "resumeUrl": ""
+  },
+  "projects": [
+    {
+      "id": "1",
+      "title": "E-commerce Website",
+      "slug": "ecommerce-website",
+      "description": "A responsive e-commerce interface built with React.",
+      "image": "https://picsum.org/seed/car/1920/1080.jpg",
+      "technologies": [
+        "React",
+        "JavaScript",
+        "SCSS"
+      ],
+      "featured": true
+    },
+    {
+      "id": "2",
+      "title": "Flight Booking Application",
+      "slug": "flight-booking",
+      "description": "A flight search interface built to explore API integration and React state management.",
+      "image": "https://picsum.org/seed/car/1920/1080.jpg",
+      "technologies": [
+        "React",
+        "JavaScript",
+        "SCSS"
+      ],
+      "featured": true
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "slug": "freelance-ui-developer",
+      "companyName": "Freelance",
+      "jobTitle": "UI Developer",
+      "employmentType": "Freelance",
+      "thumbnail": "",
+      "startDate": "2024",
+      "endDate": "Present",
+      "location": "Remote",
+      "jobDescription": "As a Freelance UI Developer, I create responsive and user-friendly web interfaces using HTML, CSS and JavaScript. I focus on implementing responsive layouts, resolving visual issues across different screen sizes, and maintaining frontend projects using Git and GitHub. I also develop React projects to gain hands-on experience with modern frontend development and continuously improve my skills through practical projects and self-learning.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Git",
+        "GitHub"
+      ],
+      "companyUrl": ""
+    },
+    {
+      "id": 2,
+      "slug": "admaren-tech-ui-developer",
+      "companyName": "Admaren Tech Pvt Ltd",
+      "jobTitle": "UI Developer",
+      "employmentType": "",
+      "thumbnail": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796034222/admaren_thumbnail_75x75.png",
+      "startDate": "2023",
+      "endDate": "2024",
+      "location": "Kochi, Kerala, India",
+      "jobDescription": "At Admaren Tech, I developed responsive user interfaces for maritime software products by translating wireframes and design concepts into functional web interfaces. I built reusable UI components using Angular and collaborated with the development team in an Agile/Scrum environment. I also identified and resolved UI issues to improve usability and maintain consistency across the application.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Angular",
+        "Responsive Web Design"
+      ],
+      "companyUrl": "https://www.admaren.com/"
+    },
+    {
+      "id": 3,
+      "slug": "webcastle-media-ui-developer",
+      "companyName": "Webcastle Media Pvt Ltd",
+      "jobTitle": "UI Developer",
+      "employmentType": "",
+      "thumbnail": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796034155/webcastle_thumbnail_75x75.png",
+      "startDate": "2019",
+      "endDate": "2022",
+      "location": "Kochi, Kerala, India",
+      "jobDescription": "At Webcastle Media, I converted Figma, Adobe XD and PSD designs into responsive web interfaces. I developed websites using HTML, CSS, SCSS and Bootstrap, worked on WordPress integration and frontend customization, and maintained Angular-based UI elements and dashboards. I also ensured cross-browser compatibility and collaborated with designers and developers to deliver client projects.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "SCSS",
+        "Bootstrap",
+        "JavaScript",
+        "Angular",
+        "WordPress",
+        "Figma",
+        "Adobe XD"
+      ],
+      "companyUrl": "https://webcastle.com/in-en/"
+    },
+    {
+      "id": 4,
+      "slug": "bramma-it-solutions-ui-developer",
+      "companyName": "Bramma IT Solutions",
+      "jobTitle": "Jr. UI Developer",
+      "employmentType": "",
+      "thumbnail": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796034223/bits_thumbnail_75x75.png",
+      "startDate": "2018",
+      "endDate": "2019",
+      "location": "Kochi, Kerala, India",
+      "jobDescription": "At Bramma IT Solutions, I developed responsive web pages using HTML, CSS and JavaScript. I worked on websites supporting SEO and digital marketing requirements, performed frontend testing to identify and resolve UI issues, and maintained existing websites by implementing updates based on project requirements.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Responsive Web Design"
+      ],
+      "companyUrl": "https://brammait.com/"
+    }
+  ]
+}

@@ -65,7 +65,7 @@ const ProjectInfo = () => {
                         <div className="project-brief__container">
                             <div className="project-brief__about">
                                 <div className="project-brief__title">
-                                    The Project
+                                    [ The Project ]
                                 </div>
                                 <p>{project.shortDescription}</p>
                                 <p>{project.fullDescription}</p>
@@ -124,7 +124,7 @@ const ProjectInfo = () => {
                     <div className="container-fluid">
                         <div className="screens__container">
                             <h3 className="screens__title">
-                                Selected Views
+                               [ Selected Views ]
                             </h3>
                         </div>
                     </div>

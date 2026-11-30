@@ -135,6 +135,9 @@ export default function FluidCanvas({
                 texture.colorSpace = THREE.SRGBColorSpace;
                 texture.minFilter = THREE.LinearFilter;
                 texture.magFilter = THREE.LinearFilter;
+                texture.generateMipmaps = true;
+                texture.anisotropy =
+                    renderer.capabilities.getMaxAnisotropy();
 
                 material = new THREE.ShaderMaterial({
                     uniforms: {

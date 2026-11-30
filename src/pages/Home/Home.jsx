@@ -1,40 +1,53 @@
+
 import "./Home.scss";
-// Core react
-import { Link } from "react-router";
-// Data
-import projects from "../../data/projects.json";
-// Component Binding
+
+import { useEffect, useState } from "react";
+
 import Navbar from "../../components/ui/Navbar/Navbar";
 import HeroBanner from "../../components/ui/HeroBanner/HeroBanner";
 import VideoBanner from "../../components/ui/VideoBanner/VideoBanner";
 import ProjectCard from "../../components/ui/ProjectCard/ProjectCard";
 import Footer from "../../components/ui/Footer/Footer";
 
+import { fetchProjects, fetchHeroContent } from "../../services/api";
 
 const Home = () => {
-    const latestProjects = [...projects]
-        .sort((a, b) => Number(b.year) - Number(a.year))
-        .slice(0, 2);
+    const [latestProjects, setLatestProjects] = useState([]);
+    const [heroData, setHeroData] = useState({});
+
+    useEffect(() => {
+        const loadHomeData = async () => {
+            try {
+                const [hero, projectsData] = await Promise.all([
+                    fetchHeroContent(),
+                    fetchProjects(),
+                ]);
+
+                setHeroData(hero);
+                setLatestProjects(projectsData);
+            } catch (error) {
+                console.error("Error fetching home data:", error);
+            }
+        };
+
+        loadHomeData();
+    }, []);
+
     return (
         <div className="page-wrapper">
             <Navbar />
+
             <main>
-                <HeroBanner />
+                <HeroBanner heroContent={heroData} />
                 <VideoBanner />
+
                 <section className="section-content section-projects">
                     <div className="container-fluid">
                         <div className="section-content__container">
                             <div className="section-content__group">
                                 <h3 className="section-content__title">
-                                    Selected works/
+                                    [ Selected Projects ]
                                 </h3>
-
-                                <div className="section-content__cta">
-                                    <Link to="/"
-                                        className="btn btn--primary button-all-projects">
-                                        See all projects
-                                    </Link>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -43,22 +56,25 @@ const Home = () => {
                         <div className="container-fluid">
                             <div className="row">
                                 {latestProjects.map((project, index) => (
-                                    <div key={project.id}
-                                        className="project-list__column">
-                                        <ProjectCard project={project} index={index + 1} />
+                                    <div
+                                        key={project.id}
+                                        className="project-list__column"
+                                    >
+                                        <ProjectCard
+                                            project={project}
+                                            index={index + 1}
+                                        />
                                     </div>
                                 ))}
                             </div>
                         </div>
                     </div>
-
-                </section >
+                </section>
             </main>
 
             <Footer />
-
-
         </div>
     );
 };
+
 export default Home;

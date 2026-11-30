@@ -21,7 +21,7 @@
     }
 
     &__para {
-        font-size: calc($font-size-sm * 1.5);
+        font-size: calc($font-size-sm * 1.25);
         color: $gray-800;
         line-height: $line-height-relaxed;
     }
@@ -76,6 +76,11 @@
         margin-bottom: $gap-md;
     }
 
+    &__cta {
+        display: block;
+        margin-top: $gap-xl;
+    }
+
     @include media-up(md) {
         padding-bottom: $spacing-20;
 
@@ -85,7 +90,7 @@
         }
 
         &__image {
-            width: 60%;
+            width: 50%;
         }
 
         &__desc {
@@ -94,6 +99,7 @@
             justify-content: flex-end;
             font-size: $font-size-lg;
             padding-bottom: $gap-xl;
+            margin-inline: auto;
         }
     }
 }
@@ -102,7 +108,7 @@
     text-indent: 4em;
 }
 
-.experiance-block {
+.experience-block {
     padding: 4rem 0;
 
     &__heading {
@@ -145,11 +151,11 @@
     }
 }
 
-.experiance-list {
+.experience-list {
     position: relative;
 
     &:not(:last-child) {
-        margin-bottom: $gap-md
+        margin-bottom: $gap-xl
     }
 
     &__group {
@@ -160,30 +166,38 @@
     &__logo {
         width: $spacing-20;
         height: $spacing-20;
-        background-color: #f2f2f2;
-        border-radius: 0.25rem;
+        background-color: #1c1c1c;
+        color: rgb(227, 227, 227);
         flex: none;
-        padding: 0.5rem;
+        padding: $gap-sm;
         display: flex;
         align-items: center;
         justify-content: center;
+        // outline: 1px solid rgba(255, 255, 255, 0.3);
+        // outline-offset: -8px;
     }
 
     &__content {
         flex-grow: 1;
 
-        .name {
+        .position {
             font-family: $font-base-caption;
-            font-size: $font-size-xl;
+            font-size: $font-size-lg;
             margin-bottom: $gap-sm;
             font-weight: 400;
             line-height: normal;
         }
 
-        .position {
-            font-size: $font-size-md;
-            color: $gray-600;
+        .name {
+            font-size: $font-size-sm;
+            color: $gray-800;
             font-weight: $font-weight-medium;
+            margin-bottom: $gap-sm;
+        }
+
+        .location {
+            font-size: $font-size-xs;
+            color: $gray-800;
         }
 
         .data-main,
@@ -204,7 +218,8 @@
         width: 100%;
         display: block;
         font-size: $font-size-sm;
-        color: $gray-600;
+        line-height: $line-height-relaxed;
+        color: $gray-700;
         padding-top: $gap-md;
         margin-bottom: $gap-sm;
     }
