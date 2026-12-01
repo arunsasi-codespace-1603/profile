@@ -25,6 +25,14 @@ vec2 coverUV(vec2 uv, vec2 resolution, vec2 imageSize) {
     return uv;
 }
 
+// Grain noise
+float random(vec2 st) {
+    return fract(
+        sin(dot(st, vec2(12.9898, 78.233)))
+        * 43758.5453123
+    );
+}
+
 void main() {
     // Calculate image coordinates
     vec2 uv = coverUV(
@@ -56,13 +64,13 @@ void main() {
 
     influence *= uStrength;
 
-    // Liquid waves
+    // Original liquid waves
     float wave1 = sin(dist * 18.0 - uTime * 2.2);
     float wave2 = sin(dist * 11.0 - uTime * 1.5);
 
     float wave = wave1 * 0.55 + wave2 * 0.45;
 
-    // Radial liquid displacement
+    // Original radial liquid displacement
     vec2 direction = normalize(
         delta + vec2(0.0001)
     );
@@ -72,7 +80,7 @@ void main() {
         * influence
         * 0.018;
 
-    // Subtle flowing movement
+    // Original subtle flowing movement
     displacement += vec2(
         sin(uv.y * 10.0 + uTime * 0.8),
         cos(uv.x * 9.0 - uTime * 0.7)
@@ -88,14 +96,47 @@ void main() {
         vec2(0.999)
     );
 
-    // Sample original image without color alterations
+    // Sample original image
     vec4 color = texture2D(
         uTexture,
         finalUV
     );
 
-    // Preserve original image colors
-    gl_FragColor = vec4(color.rgb, 1.0);
+    // Slightly stronger, soft film grain
+    vec2 grainUV = floor(gl_FragCoord.xy);
+
+    float frame = floor(uTime * 12.0);
+
+    float noise = random(
+        grainUV + vec2(frame * 0.37, frame)
+    );
+
+    // Center noise around zero
+    noise = noise * 2.0 - 1.0;
+
+    // Luminance-based grain variation
+    float luminance = dot(
+        color.rgb,
+        vec3(0.299, 0.587, 0.114)
+    );
+
+    float grainMask = 1.0 - abs(
+        luminance - 0.5
+    ) * 0.5;
+
+    // Increased from 0.008 to 0.014
+    float grainStrength = 0.014;
+
+    vec3 finalColor = color.rgb
+        + vec3(
+            noise * grainStrength * grainMask
+        );
+
+    // Preserve image colours
+    gl_FragColor = vec4(
+        clamp(finalColor, 0.0, 1.0),
+        1.0
+    );
 
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

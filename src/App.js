@@ -4,7 +4,7 @@ import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
 function App() {
   return (
-    <ReactLenis root options={{ duration: 1.5 }}>
+    <ReactLenis root options={{ duration: 1.0 }}>
       <AppRoutes />
     </ReactLenis>
   );
