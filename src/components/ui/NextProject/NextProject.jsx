@@ -35,7 +35,7 @@ const NextProject = ({ project }) => {
                     </div>
                     <Link
                         className="btn btn--primary button-view-project"
-                        to={`/project/${project.id}`}
+                        to={`/project/${project.slug}`}
                     >
                         Explore Project
                         <span className="btn__icon" aria-hidden="true">

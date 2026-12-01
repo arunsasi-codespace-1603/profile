@@ -40,3 +40,19 @@ export const fetchProfile = async () => {
     }
     return response.json();
 };
+
+export const fetchFooterContent = async () => {
+    const response = await fetch(`${BASE_URL}/contact`);
+    if (!response.ok) {
+        throw new Error("Failed to fetch content");
+    }
+    return response.json();
+}
+
+export const fetchSocialMedia = async () => {
+    const response = await fetch(`${BASE_URL}/socials`);
+    if (!response.ok) {
+        throw new Error("Failed to fetch content");
+    }
+    return response.json();
+}

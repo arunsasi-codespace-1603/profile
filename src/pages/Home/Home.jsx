@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 
 import Navbar from "../../components/ui/Navbar/Navbar";
 import HeroBanner from "../../components/ui/HeroBanner/HeroBanner";
-import VideoBanner from "../../components/ui/VideoBanner/VideoBanner";
 import ProjectCard from "../../components/ui/ProjectCard/ProjectCard";
 import Footer from "../../components/ui/Footer/Footer";
 
 import { fetchProjects, fetchHeroContent } from "../../services/api";
+import FluidCanvas from "../../components/effects/FluidCanvas/FluidCanvas";
 
 const Home = () => {
     const [latestProjects, setLatestProjects] = useState([]);
@@ -39,8 +39,7 @@ const Home = () => {
 
             <main>
                 <HeroBanner heroContent={heroData} />
-                <VideoBanner />
-
+                <FluidCanvas image={heroData.heroThumb} />
                 <section className="section-content section-projects">
                     <div className="container-fluid">
                         <div className="section-content__container">

@@ -1,49 +1,164 @@
-import "./ProjectInfo.scss";
 
+import "./ProjectInfo.scss";
 import { Link, useParams } from "react-router";
-import projects from "../../data/projects.json";
+import { useEffect, useState } from "react";
 
 import Navbar from "../../components/ui/Navbar/Navbar";
 import FluidCanvas from "../../components/effects/FluidCanvas/FluidCanvas";
 import NextProject from "../../components/ui/NextProject/NextProject";
 import Footer from "../../components/ui/Footer/Footer";
+import { fetchProjects } from "../../services/api";
 
 const ProjectInfo = () => {
-    const { projectId } = useParams();
+    const { projectSlug } = useParams();
 
-    const project = projects.find(
-        (item) => item.id === projectId
-    );
+    const [project, setProject] = useState(null);
+    const [nextProject, setNextProject] = useState(null);
+    const [loading, setLoading] = useState(true);
 
-    const currentProjectIndex = projects.findIndex((project) => project.id === projectId);
-    const nextProject = projects[(currentProjectIndex + 1) % projects.length];
-    console.log(nextProject)
+    useEffect(() => {
+        let isMounted = true;
 
-    if (!project) {
+        const loadProjects = async () => {
+            setLoading(true);
+
+            try {
+                const allProjects = await fetchProjects();
+
+                if (!isMounted) return;
+
+                // Ensure the API returns an array
+                if (!Array.isArray(allProjects)) {
+                    throw new Error("Invalid projects data");
+                }
+
+                const currentIndex = allProjects.findIndex(
+                    (item) => item.slug === projectSlug
+                );
+
+                if (currentIndex === -1) {
+                    setProject(null);
+                    setNextProject(null);
+                    return;
+                }
+
+                const currentProject = allProjects[currentIndex];
+
+                setProject(currentProject);
+
+                // Get the next project and loop to the first
+                // project when the current project is the last one.
+                const nextIndex =
+                    (currentIndex + 1) % allProjects.length;
+
+                setNextProject(
+                    allProjects.length > 1
+                        ? allProjects[nextIndex]
+                        : null
+                );
+            } catch (error) {
+                console.error("Failed to fetch projects:", error);
+
+                if (isMounted) {
+                    setProject(null);
+                    setNextProject(null);
+                }
+            } finally {
+                if (isMounted) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadProjects();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [projectSlug]);
+
+    // Loading state
+    if (loading) {
         return (
-            <main className="project-info project-info--not-found">
-                <div className="container-fluid">
-                    <h1>Project not found</h1>
-                    <Link to="/projects">
-                        Back to projects
-                    </Link>
-                </div>
-            </main>
+            <div className="page-holder">
+                <Navbar />
+
+                <main className="page-loading">
+                    <div className="container">
+                        <div className="page-loading__container">
+                            <div className="page-loading__text">
+                                <p>Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <Footer />
+            </div>
         );
     }
+
+    // Project not found
+    if (!project) {
+        return (
+            <div className="page-holder">
+                <Navbar />
+
+                <main className="unknown-project">
+                    <div className="container">
+                        <div className="unknown-project__container">
+                            <h1 className="unknown-project__title">
+                                Nothing to see here.
+                            </h1>
+
+                            <div className="unknown-project__text">
+                                <p>
+                                    The project you're looking for
+                                    isn't available right now.
+                                    Explore my other projects instead.
+                                </p>
+                            </div>
+
+                            <Link
+                                to="/"
+                                className="hover-link-active"
+                            >
+                                Back to home
+                            </Link>
+                        </div>
+                    </div>
+                </main>
+
+                <Footer />
+            </div>
+        );
+    }
+
+    // Only show Selected Views when valid images exist
+    const screenshots = Array.isArray(project.screenShots)
+        ? project.screenShots.filter(
+            (image) =>
+                typeof image === "string" &&
+                image.trim().length > 0
+        )
+        : [];
 
     return (
         <div className="page-holder">
             <Navbar />
+
             <main className="project-info">
+                {/* Project Hero */}
                 <section
                     className="case-hero"
-                    aria-labelledby="case-hero-title">
+                    aria-labelledby="case-hero-title"
+                >
                     <div className="container-fluid">
                         <div className="case-hero__main">
                             <h1
                                 id="case-hero-title"
-                                className="case-hero__caption" >
+                                className="case-hero__caption"
+                            >
                                 {project.title}
                             </h1>
 
@@ -53,24 +168,52 @@ const ProjectInfo = () => {
                         </div>
                     </div>
 
-                    <div className="case-hero__image">
-                        <FluidCanvas image={project.image} />
-                    </div>
+                    {project.image && (
+                        <div className="case-hero__image">
+                            <FluidCanvas image={project.image} />
+                        </div>
+                    )}
                 </section>
 
+                {/* Project Overview */}
                 <section
                     className="project-brief"
-                    aria-label="Project details">
+                    aria-label="Project details"
+                >
                     <div className="container-fluid">
                         <div className="project-brief__container">
                             <div className="project-brief__about">
-                                <div className="project-brief__title">
-                                    [ The Project ]
+                                <div className="short-dec">
+                                    <div className="project-brief__title">
+                                        [ Overview ]
+                                    </div>
+
+                                    <p>
+                                        {project.shortDescription}
+                                    </p>
                                 </div>
-                                <p>{project.shortDescription}</p>
-                                <p>{project.fullDescription}</p>
+
+                                {Array.isArray(
+                                    project.fullDescription
+                                ) &&
+                                    project.fullDescription.length > 0 && (
+                                        <div className="full-desc">
+                                            <h4 className="full-desc__title">
+                                                [ The Approach ]
+                                            </h4>
+
+                                            {project.fullDescription.map(
+                                                (paragraph, index) => (
+                                                    <p key={index}>
+                                                        {paragraph}
+                                                    </p>
+                                                )
+                                            )}
+                                        </div>
+                                    )}
                             </div>
 
+                            {/* Project Summary */}
                             <aside
                                 className="project-brief__summary"
                                 aria-label="Project summary"
@@ -78,19 +221,40 @@ const ProjectInfo = () => {
                                 <dl className="project-summary">
                                     <div className="project-summary__row">
                                         <dt className="project-summary__label">
-                                            Built For
+                                            Live Website
                                         </dt>
+
                                         <dd className="project-summary__value">
-                                            {project.company}
+                                            {project.liveUrl ? (
+                                                <a
+                                                    href={project.liveUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="hover-link-active"
+                                                >
+                                                    Visit Website ↗
+                                                </a>
+                                            ) : (
+                                                "Coming Soon"
+                                            )}
                                         </dd>
                                     </div>
+                                    <div className="project-summary__row">
+                                        <dt className="project-summary__label">
+                                            Built For
+                                        </dt>
 
+                                        <dd className="project-summary__value">
+                                            {project.company || "—"}
+                                        </dd>
+                                    </div>
                                     <div className="project-summary__row">
                                         <dt className="project-summary__label">
                                             Year
                                         </dt>
+
                                         <dd className="project-summary__value">
-                                            {project.year}
+                                            {project.year || "—"}
                                         </dd>
                                     </div>
 
@@ -98,19 +262,20 @@ const ProjectInfo = () => {
                                         <dt className="project-summary__label">
                                             Category
                                         </dt>
+
                                         <dd className="project-summary__value">
-                                            {project.category}
+                                            {project.category || "—"}
                                         </dd>
                                     </div>
-
                                     <div className="project-summary__row">
                                         <dt className="project-summary__label">
                                             Tech stack
                                         </dt>
+
                                         <dd className="project-summary__value">
-                                            <div className="project-summary__tag">
-                                                {project.techStack.join(", ")}
-                                            </div>
+                                            {Array.isArray(project.techStack)
+                                                ? project.techStack.join(", ")
+                                                : "—"}
                                         </dd>
                                     </div>
                                 </dl>
@@ -119,31 +284,34 @@ const ProjectInfo = () => {
                     </div>
                 </section>
 
-
-                <section className="screens">
-                    <div className="container-fluid">
-                        <div className="screens__container">
-                            <h3 className="screens__title">
-                               [ Selected Views ]
-                            </h3>
-                        </div>
-                    </div>
-
-                    {project.screenShots?.length > 0 && (
+                {/* Selected Views: hidden when no images exist */}
+                {screenshots.length > 0 && (
+                    <section className="screens">
                         <div className="container-fluid">
-                            {project.screenShots.map((image, index) => (
-                                <div
-                                    key={`${project.id}-screenshot-${index}`}
-                                    className="screens-thumbnail"
-                                >
-                                    <FluidCanvas image={image} />
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </section>
+                            <div className="screens__container">
+                                <h3 className="screens__title">
+                                    [ Selected Views ]
+                                </h3>
+                            </div>
 
-                <NextProject project={nextProject} />
+                            <div className="screens__gallery">
+                                {screenshots.map((image, index) => (
+                                    <div
+                                        key={`${project.id}-screenshot-${index}`}
+                                        className="screens-thumbnail"
+                                    >
+                                        <FluidCanvas image={image} />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                {/* Next Project */}
+                {nextProject && (
+                    <NextProject project={nextProject} />
+                )}
             </main>
 
             <Footer />

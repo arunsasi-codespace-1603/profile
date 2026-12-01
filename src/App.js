@@ -1,9 +1,12 @@
 import './App.scss';
 import AppRoutes from './routes/AppRoutes';
-
+import { ReactLenis } from 'lenis/react';
+import 'lenis/dist/lenis.css';
 function App() {
   return (
-    <AppRoutes />
+    <ReactLenis root options={{ duration: 1.5 }}>
+      <AppRoutes />
+    </ReactLenis>
   );
 }
 

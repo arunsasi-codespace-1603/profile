@@ -68,11 +68,12 @@
 }
 
 .social-media {
-    background-color: aqua;
+    position: relative;
 
     &__title {
         margin-bottom: $gap-md;
-        font-size: $font-size-md;
+        font-size: $font-size-lg;
+        font-family: $font-base-caption;
     }
 
     &__link {
@@ -86,7 +87,7 @@
 
 .copy-right {
     padding: $gap-md 0;
-    font-size: $font-size-sm;
+    font-size: $font-size-xs;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
 
     &__container {

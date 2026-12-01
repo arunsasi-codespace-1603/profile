@@ -26,7 +26,8 @@
       "DEVELOPER"
     ],
     "description": "I develop responsive, user-focused websites with a strong emphasis on frontend architecture, reusable components, and interactive details that deliver consistent experiences across devices.",
-    "location": "Based in India [Kerala]"
+    "location": "Based in India [Kerala]",
+    "heroThumb":"https://res.cloudinary.com/c81dqgyl/image/upload/v1796108406/Monochrome_Design_Workspace_Inspiration.png"
   },
   "profile": {
     "name": "Arun Sasi",
@@ -38,36 +39,68 @@
     "experienceDescription": [
       "Each project helps me refine my approach to UI development, from improving code quality and exploring interactive details to collaborating with designers and stakeholders. I strive to create polished digital experiences that prioritise user needs, enhance usability, and deliver customer satisfaction."
     ],
-    "email": "",
+    "email": "arunsasi8810@gmail.com",
     "location": "Kerala, India",
-    "resumeUrl": ""
+    "resumeUrl": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796105558/arun_sasi_resume_122026.pdf"
   },
   "projects": [
     {
-      "id": "1",
+      "id": 1,
       "title": "E-commerce Website",
       "slug": "ecommerce-website",
-      "description": "A responsive e-commerce interface built with React.",
-      "image": "https://picsum.org/seed/car/1920/1080.jpg",
-      "technologies": [
+      "company": "Personal Project",
+      "year": "2026",
+      "category": "E-commerce Website Development",
+      "shortDescription": "A modern, responsive e-commerce experience built with React, combining elegant product presentation, intuitive navigation, and interactive shopping interfaces.",
+      "fullDescription": [
+        "The E-commerce Website is a personal frontend development project built with React to create a modern and engaging online shopping experience. The goal was to combine clean visual design, intuitive navigation, and responsive layouts to make product discovery simple across different devices.",
+        "The website features reusable React components, product listings, category navigation, and interactive filtering and sorting. SCSS is used to maintain consistent styling, while responsive layouts ensure the interface adapts to desktop, tablet, and mobile screens.",
+        "This project helped me strengthen my skills in React, component-based architecture, state management, and responsive web development. It reflects my approach to building maintainable user interfaces while balancing functionality, usability, and visual consistency."
+      ],
+      "thumbnail": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796103106/thumbnail.png",
+      "image": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796098224/React-App-12-01-2026_09_23_AM-mockup_2.png",
+      "screenShots": [
+        "https://res.cloudinary.com/c81dqgyl/image/upload/v1796098100/React-App-12-01-2026_09_23_AM-mockup.png",
+        "https://res.cloudinary.com/c81dqgyl/image/upload/v1796098713/React-App-12-01-2026_09_46_AM-mockup.png",
+        "https://res.cloudinary.com/c81dqgyl/image/upload/v1796100193/mobile.png",
+        "https://res.cloudinary.com/c81dqgyl/image/upload/v1796099792/React-App-12-01-2026_10_05_AM_1_-mockup.png",
+        "https://res.cloudinary.com/c81dqgyl/image/upload/v1796099405/React-App-12-01-2026_09_59_AM-mockup.png"
+      ],
+      "techStack": [
         "React",
         "JavaScript",
-        "SCSS"
+        "SCSS",
+        "REST API"
       ],
+      "liveUrl": "https://eshop-psi-five.vercel.app/",
+      "githubUrl": "https://github.com/arunsasi-codespace-1603/eshop",
       "featured": true
     },
     {
-      "id": "2",
-      "title": "Flight Booking Application",
-      "slug": "flight-booking",
-      "description": "A flight search interface built to explore API integration and React state management.",
-      "image": "https://picsum.org/seed/car/1920/1080.jpg",
-      "technologies": [
+      "id": 2,
+      "slug": "harmony-haven-foundation",
+      "title": "Mental Health & Wellness Platform",
+      "company": "Harmony Haven Foundation",
+      "year": "2026",
+      "category": "Nonprofit Website",
+      "status": "coming-soon",
+      "shortDescription": "A mental health awareness website designed to make educational information and support resources more accessible.",
+      "fullDescription": [
+        "Harmony Haven Foundation is a multi-page website project focused on mental health awareness and support. It brings together educational content about mental health conditions, guidance for supporting others, and information about available support resources.",
+        "The website includes dedicated pages for mental health topics, helpline information, membership, donations, and contact details. The project focuses on clear content organisation, accessible navigation, and a consistent visual experience across its pages.",
+        "This project is currently being prepared for presentation in my portfolio. A detailed project walkthrough and additional information will be available soon."
+      ],
+      "thumbnail": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796104746/Sunset_Yoga_Silhouette.png",
+      "image": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796104746/Sunset_Yoga_Silhouette.png",
+      "screenShots": [],
+      "techStack": [
         "React",
         "JavaScript",
         "SCSS"
       ],
-      "featured": true
+      "liveUrl": "",
+      "githubUrl": "",
+      "featured": false
     }
   ],
   "experience": [
@@ -154,6 +187,25 @@
         "Responsive Web Design"
       ],
       "companyUrl": "https://brammait.com/"
+    }
+  ],
+  "contact": {
+    "title": "Let's build something together.",
+    "subtitle": "just say hello",
+    "linkText": "Start the project",
+    "email": "your-email@example.com",
+    "emailSubject": "Let's start a project"
+  },
+  "socials": [
+    {
+      "id": 1,
+      "name": "Github",
+      "url": "github.com/arunsasi-codespace-1603/"
+    },
+    {
+      "id": 2,
+      "name": "Instagram",
+      "url": "https://www.instagram.com/ui.lab?cnvx=cWp4ZWZ4Z2tiZnhq"
     }
   ]
 }

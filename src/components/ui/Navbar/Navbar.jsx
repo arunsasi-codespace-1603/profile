@@ -92,13 +92,13 @@ const Navbar = () => {
                         </div>
                     </div>
 
-                    <Link
-                        to="/contact"
+                    <a
+                        href="mailto:your-email@example.com"
                         className={`hover-link button-nav-connect ${isMenuOpen ? "hide" : ""
                             }`}
                     >
                         Let's Connect
-                    </Link>
+                    </a>
                 </div>
             </div>
         </nav>
