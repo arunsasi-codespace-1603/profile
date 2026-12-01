@@ -1,58 +1,46 @@
-const BASE_URL = "http://localhost:3001";
+const BASE_URL = process.env.PUBLIC_URL || "";
+
+const fetchData = async (endpoint) => {
+    const response = await fetch(`${BASE_URL}/db.json`);
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ${endpoint}`);
+    }
+
+    const data = await response.json();
+
+    if (!(endpoint in data)) {
+        throw new Error(`"${endpoint}" was not found in db.json`);
+    }
+
+    return data[endpoint];
+};
+
 
 export const fetchHeroContent = async () => {
-    const response = await fetch(`${BASE_URL}/heroBanner`);
-    if (!response.ok) {
-        throw new Error("Failed to fetch Hero Content");
-    }
-    return response.json();
+    return fetchData("heroBanner");
 }
 
 export const fetchProjects = async () => {
-    const response = await fetch(`${BASE_URL}/projects`);
-    if (!response.ok) {
-        throw new Error("Failed to fetch projects");
-    }
-    return response.json();
+    return fetchData("projects");
 }
 
 export const fetchMenus = async () => {
-    const response = await fetch(`${BASE_URL}/menu`);
-    if (!response.ok) {
-        throw new Error("Failed to fetch menu items");
-    }
-    return response.json();
+    return fetchData("menu");
 }
 
 export const fetchExperience = async () => {
-    const response = await fetch(`${BASE_URL}/experience`);
-    if (!response.ok) {
-        throw new Error("Failed to fetch Experience");
-    }
-    return response.json();
+    return fetchData("experience");
 }
 
 export const fetchProfile = async () => {
-    const response = await fetch(`${BASE_URL}/profile`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch profile");
-    }
-    return response.json();
+    return fetchData("profile");
 };
 
 export const fetchFooterContent = async () => {
-    const response = await fetch(`${BASE_URL}/contact`);
-    if (!response.ok) {
-        throw new Error("Failed to fetch content");
-    }
-    return response.json();
+    return fetchData("contact");
 }
 
 export const fetchSocialMedia = async () => {
-    const response = await fetch(`${BASE_URL}/socials`);
-    if (!response.ok) {
-        throw new Error("Failed to fetch content");
-    }
-    return response.json();
+    return fetchData("socials");
 }
