@@ -99,7 +99,7 @@ const Navbar = () => {
                         className={`hover-link button-nav-connect ${isMenuOpen ? "hide" : ""
                             }`}
                     >
-                        Let's Connect
+                        Connect
                     </a>
                 </div>
             </div>
