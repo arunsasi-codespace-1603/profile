@@ -9,7 +9,7 @@ import {
     fetchMenus,
     fetchProjects,
 } from "../../../services/api";
-
+import { ReactComponent as ArunSasiLogo } from "../../../assets/logo/arun-sasi-rounded.svg";
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [menus, setMenus] = useState([]);
@@ -52,7 +52,7 @@ const Navbar = () => {
                     </button>
 
                     <Link to="/" className="navbar__logo">
-                        Arun Sasi
+                        <ArunSasiLogo />
                     </Link>
 
                     <div className="navbar__wrapper">
@@ -68,6 +68,7 @@ const Navbar = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="hover-link menu-list__link"
+                                            onClick={() => setIsMenuOpen((prev) => !prev)}
                                         >
                                             {menu.label}
                                         </a>
@@ -75,6 +76,7 @@ const Navbar = () => {
                                         <Link
                                             to={menu.path}
                                             className="hover-link menu-list__link"
+                                            onClick={() => setIsMenuOpen((prev) => !prev)}
                                         >
                                             {menu.label}
 
@@ -101,7 +103,7 @@ const Navbar = () => {
                     </a>
                 </div>
             </div>
-        </nav>
+        </nav >
     );
 };
 

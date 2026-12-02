@@ -1,8 +1,9 @@
 
 import "./ProjectInfo.scss";
+import { ArrowUpRight } from "lucide-react";
+
 import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
-
 import Navbar from "../../components/ui/Navbar/Navbar";
 import FluidCanvas from "../../components/effects/FluidCanvas/FluidCanvas";
 import NextProject from "../../components/ui/NextProject/NextProject";
@@ -230,9 +231,10 @@ const ProjectInfo = () => {
                                                     href={project.liveUrl}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="hover-link-active"
+                                                    className="hover-link-active live-link-cta"
                                                 >
-                                                    Visit Website ↗
+                                                    <span>Visit Website</span>
+                                                    <span><ArrowUpRight /></span>
                                                 </a>
                                             ) : (
                                                 "Coming Soon"

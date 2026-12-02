@@ -20,6 +20,14 @@
         align-items: center;
     }
 
+    &__logo {
+        max-width: 100px;
+
+        svg {
+            height: auto;
+        }
+    }
+
     &__wrapper {
         position: fixed;
         inset: 0;

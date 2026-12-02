@@ -55,6 +55,11 @@
 
     &__about {
         font-size: $font-size-lg;
+        order: 2;
+    }
+
+    &__summary {
+        order: 1;
     }
 
     &__title {
@@ -75,11 +80,13 @@
         &__summary {
             flex: 1.5;
             min-width: 0;
+            order: 2;
         }
 
         &__about {
             flex: 3;
             min-width: 0;
+            order: 1;
         }
 
         &__title {
@@ -115,7 +122,7 @@
 
     &__label {
         font-family: $font-base-caption;
-        color: $gray-600;
+        color: $gray-800;
     }
 
     &__tag {
@@ -188,4 +195,9 @@
         color: $gray-600;
         font-size: $font-size-sm;
     }
+}
+
+.live-link-cta {
+    display: inline-flex;
+    gap: 0.25rem;
 }
