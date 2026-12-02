@@ -9,7 +9,11 @@ import {
     fetchMenus,
     fetchProjects,
 } from "../../../services/api";
+
 import { ReactComponent as ArunSasiLogo } from "../../../assets/logo/arun-sasi-rounded.svg";
+
+const MOBILE_BREAKPOINT = 992;
+
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [menus, setMenus] = useState([]);
@@ -33,9 +37,44 @@ const Navbar = () => {
         loadNavbarData();
     }, []);
 
+    // Close the mobile menu explicitly.
+    const closeMenu = () => {
+        setIsMenuOpen(false);
+    };
+
     const toggleMenu = () => {
         setIsMenuOpen((prev) => !prev);
     };
+
+    // Reset menu state when moving to desktop layout.
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth >= MOBILE_BREAKPOINT) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
+
+    // Close the menu when Escape is pressed.
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, []);
 
     return (
         <nav className={`navbar ${isMenuOpen ? "navbar--open" : ""}`}>
@@ -47,15 +86,23 @@ const Navbar = () => {
                         onClick={toggleMenu}
                         aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                         aria-expanded={isMenuOpen}
+                        aria-controls="navbar-menu"
                     >
                         {isMenuOpen ? <X /> : <Grip />}
                     </button>
 
-                    <Link to="/" className="navbar__logo">
+                    <Link
+                        to="/"
+                        className="navbar__logo"
+                        onClick={closeMenu}
+                    >
                         <ArunSasiLogo />
                     </Link>
 
-                    <div className="navbar__wrapper">
+                    <div
+                        className="navbar__wrapper"
+                        id="navbar-menu"
+                    >
                         <div className="menu-list">
                             {menus.map((menu) => (
                                 <div
@@ -68,7 +115,7 @@ const Navbar = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="hover-link menu-list__link"
-                                            onClick={() => setIsMenuOpen((prev) => !prev)}
+                                            onClick={closeMenu}
                                         >
                                             {menu.label}
                                         </a>
@@ -76,15 +123,13 @@ const Navbar = () => {
                                         <Link
                                             to={menu.path}
                                             className="hover-link menu-list__link"
-                                            onClick={() => setIsMenuOpen((prev) => !prev)}
+                                            onClick={closeMenu}
                                         >
                                             {menu.label}
 
                                             {menu.slug === "works" && (
                                                 <span className="menu-list__count">
-                                                    (
-                                                    {String(projectCount).padStart(2, "0")}
-                                                    )
+                                                    ({String(projectCount).padStart(2, "0")})
                                                 </span>
                                             )}
                                         </Link>
@@ -98,12 +143,13 @@ const Navbar = () => {
                         href="mailto:your-email@example.com"
                         className={`hover-link button-nav-connect ${isMenuOpen ? "hide" : ""
                             }`}
+                        onClick={closeMenu}
                     >
                         Connect
                     </a>
                 </div>
             </div>
-        </nav >
+        </nav>
     );
 };
 

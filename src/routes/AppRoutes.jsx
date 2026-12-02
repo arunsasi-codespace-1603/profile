@@ -6,11 +6,13 @@ import About from "../pages/About/About";
 import ProjectInfo from "../pages/ProjectInfo/ProjectInfo";
 import Projects from "../pages/Projects/Projects";
 import ScrollToTop from "../components/functions/ScrollToTop/ScrollToTop";
+import PageTransition from "../components/effects/PageTransition/PageTransition";
 
 const AppRoutes = () => {
     return (
         <BrowserRouter>
             <ScrollToTop />
+
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
@@ -21,6 +23,7 @@ const AppRoutes = () => {
                 />
                 <Route path="*" element={<Home />} />
             </Routes>
+
         </BrowserRouter>
     );
 };
