@@ -7,6 +7,7 @@
 
 
     &__column {
+        display: block;
         width: 50%;
     }
 
@@ -44,7 +45,7 @@
     }
 
     @include media-up(md) {
-        padding: $spacing-10 0;
+       padding: 0 0 $spacing-10;
 
         &__column {
             width: 25%;
@@ -52,7 +53,7 @@
     }
 
     @include media-up(lg) {
-        padding: $spacing-20 0;
+        padding: 0 0 $spacing-20;
 
         &__column {
             width: 25%;
