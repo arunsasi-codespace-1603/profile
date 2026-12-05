@@ -201,7 +201,7 @@ const About = () => {
                                         </div>
                                     ))
                                 ) : (
-                                    <p>No experience available.</p>
+                                    <p>No experience available. </p>
                                 )}
                             </div>
                         </div>
