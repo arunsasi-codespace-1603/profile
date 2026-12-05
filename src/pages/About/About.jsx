@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../../components/ui/Navbar/Navbar";
 import Footer from "../../components/ui/Footer/Footer";
 import FluidCanvas from "../../components/effects/FluidCanvas/FluidCanvas";
+import ImageGrid from "../../components/ui/ImageGrid/ImageGrid";
 
 import {
     fetchProfile,
@@ -206,6 +207,8 @@ const About = () => {
                         </div>
                     </div>
                 </section>
+
+                <ImageGrid />
             </main>
 
             <Footer />

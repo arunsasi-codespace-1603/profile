@@ -64,7 +64,7 @@
 
     &__title {
         font-family: $font-base-caption;
-        font-size: calc($font-size-base * 1.15);
+        font-size: calc($font-size-base * 1.5);
         font-weight: 500;
         margin-bottom: $gap-lg;
     }
@@ -163,7 +163,7 @@
 
     &__title {
         font-family: $font-base-caption;
-        // font-size: calc($font-size-base * 1.5);
+        font-size: calc($font-size-base * 1.5);
         font-weight: 500;
         margin-bottom: $gap-lg;
     }

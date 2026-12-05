@@ -1,0 +1,61 @@
+@use "../../../styles/abstracts/mixins" as *;
+@use "../../../styles/abstracts/variables" as *;
+
+.travel-gallery {
+    position: relative;
+    display: block;
+
+
+    &__column {
+        width: 50%;
+    }
+
+    &__title {
+        margin-bottom: $gap-md;
+    }
+
+    &__image {
+        background-color: $gray-300;
+        margin-bottom: $gap-md;
+        position: relative;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &::after {
+            position: absolute;
+            content: '';
+            left: 0;
+            top: 0;
+            background-color: rgba(0, 0, 0, 0.25);
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__content {
+        margin-bottom: $gap-lg;
+        font-size: $font-size-md;
+        color: $gray-700;
+    }
+
+    @include media-up(md) {
+        padding: $spacing-10 0;
+
+        &__column {
+            width: 25%;
+        }
+    }
+
+    @include media-up(lg) {
+        padding: $spacing-20 0;
+
+        &__column {
+            width: 25%;
+        }
+    }
+}

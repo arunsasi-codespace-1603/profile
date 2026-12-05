@@ -35,7 +35,7 @@
     "headline": "Transforming ideas into timeless digital experiences.",
     "introduction": "I design and develop responsive, user-friendly websites by combining thoughtful visual design with clean frontend development.",
     "profileImage": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796036274/Dramatic_Monochrome_Bearded_Portrait.png",
-    "profileDescription": "I'm a UI / Frontend Developer passionate about translating design concepts into engaging digital experiences, with a focus on responsive layouts, reusable components and interactive details.",
+    "profileDescription": "I'm Arun Sasi, a UI / Frontend Developer passionate about translating design concepts into engaging digital experiences, with a focus on responsive layouts, reusable components, and thoughtful interactive details.",
     "experienceDescription": [
       "Each project helps me refine my approach to UI development, from improving code quality and exploring interactive details to collaborating with designers and stakeholders. I strive to create polished digital experiences that prioritise user needs, enhance usability, and deliver customer satisfaction."
     ],
@@ -206,6 +206,36 @@
       "id": 2,
       "name": "Instagram",
       "url": "https://www.instagram.com/ui.lab?cnvx=cWp4ZWZ4Z2tiZnhq"
+    }
+  ],
+  "travel": [
+    {
+      "id": 1,
+      "title": "Big Ben and Tour Bus",
+      "className": "big-ben",
+      "image": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796481596/big-ben.png",
+      "alt": "Big Ben and a red London sightseeing bus"
+    },
+    {
+      "id": 2,
+      "title": "London Architecture",
+      "className": "london-architecture",
+      "image": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796481607/london.png",
+      "alt": "Modern glass office buildings in London"
+    },
+    {
+      "id": 3,
+      "title": "Qatar Airways Airport",
+      "className": "qatar-airways",
+      "image": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796481609/qatar.png",
+      "alt": "Qatar Airways airplane on the airport runway"
+    },
+    {
+      "id": 4,
+      "title": "Kerala Waterfall",
+      "className": "kerala-waterfall",
+      "image": "https://res.cloudinary.com/c81dqgyl/image/upload/v1796481621/nature.png",
+      "alt": "Waterfall surrounded by lush green forest"
     }
   ]
 }

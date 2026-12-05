@@ -81,6 +81,10 @@
         margin-top: $gap-xl;
     }
 
+    &__desc {
+        color: $gray-900;
+    }
+
     @include media-up(md) {
         padding-bottom: $spacing-20;
 

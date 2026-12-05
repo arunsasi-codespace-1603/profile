@@ -44,3 +44,6 @@ export const fetchFooterContent = async () => {
 export const fetchSocialMedia = async () => {
     return fetchData("socials");
 }
+export const fetchTravelMedia = async () => {
+    return fetchData("travel");
+}
