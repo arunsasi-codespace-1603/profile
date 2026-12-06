@@ -10,7 +10,7 @@ const NextProject = ({ project }) => {
             <div className="container-fluid">
                 <div className="next-project__container">
                     <div className="next-project__title">
-                        Next Project
+                       [ Next Project ]
                     </div>
                 </div>
             </div>
