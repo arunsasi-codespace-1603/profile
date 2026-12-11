@@ -1,8 +1,11 @@
+@use "sass:color";
+@use "sass:math";
+
 /* =========================================================
    1. COLORS
    ========================================================= */
 
-// Brand colors — customize per project
+// Brand colors
 $primary: #0d6efd;
 $secondary: #6c757d;
 $success: #198754;
@@ -13,7 +16,7 @@ $info: #0dcaf0;
 // Neutral colors
 $white: #ffffff;
 $black: #000000;
-$text-color: #1C1D20;
+$text-color: #1c1d20;
 
 $gray-50: #f8f9fa;
 $gray-100: #f1f3f5;
@@ -32,7 +35,7 @@ $body-color: $gray-900;
 $heading-color: $gray-900;
 $text-muted: $gray-600;
 $link-color: $primary;
-$link-hover-color: darken($primary, 10%);
+$link-hover-color: color.adjust($primary, $lightness: -10%);
 $border-color: $gray-300;
 $surface-color: $gray-50;
 
@@ -45,9 +48,9 @@ $transparent: transparent;
    ========================================================= */
 
 // Font families
-
 $font-base: "Inter", sans-serif;
 $font-base-caption: "Oswald", sans-serif;
+
 // Font weights
 $font-weight-light: 300;
 $font-weight-normal: 400;
@@ -84,10 +87,12 @@ $line-height-relaxed: 1.75;
 $letter-spacing-tight: -0.04em;
 $letter-spacing-normal: 0;
 $letter-spacing-wide: 0.05em;
+
 $hero-banner-clamp: clamp(2.2rem, 2.6rem + 8vw, 16rem);
-$hero-title-clamp: clamp(2.2rem, 2.6rem + 2.0vw, 10rem);
+$hero-title-clamp: clamp(2.2rem, 2.6rem + 2vw, 10rem);
 $hero-line-height: 1.05;
 $hero-tracking: -0.03em;
+
 
 /* =========================================================
    3. SPACING
@@ -95,19 +100,19 @@ $hero-tracking: -0.03em;
 
 // Base spacing unit: 4px
 $spacing-0: 0;
-$spacing-1: 0.25rem; // 4px
-$spacing-2: 0.5rem; // 8px
-$spacing-3: 0.75rem; // 12px
-$spacing-4: 1rem; // 16px
-$spacing-5: 1.25rem; // 20px
-$spacing-6: 1.5rem; // 24px
-$spacing-8: 2rem; // 32px
-$spacing-10: 2.5rem; // 40px
-$spacing-12: 3rem; // 48px
-$spacing-16: 4rem; // 64px
-$spacing-20: 5rem; // 80px
-$spacing-24: 6rem; // 96px
-$spacing-32: 8rem; // 128px
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
+$spacing-16: 4rem;
+$spacing-20: 5rem;
+$spacing-24: 6rem;
+$spacing-32: 8rem;
 
 // Common layout spacing
 $gap-xs: $spacing-1;
@@ -125,7 +130,6 @@ $section-padding-x: $spacing-6;
    4. RESPONSIVE BREAKPOINTS
    ========================================================= */
 
-// Bootstrap-inspired breakpoints
 $breakpoint-xs: 0;
 $breakpoint-sm: 576px;
 $breakpoint-md: 768px;
@@ -152,12 +156,10 @@ $container-padding-x: $spacing-3;
    6. BORDERS
    ========================================================= */
 
-// Border widths
 $border-width: 1px;
 $border-width-2: 2px;
 $border-width-3: 3px;
 
-// Border styles
 $border-style: solid;
 
 // Border radii
@@ -181,7 +183,6 @@ $shadow-md: 0 4px 8px rgb(0 0 0 / 10%);
 $shadow-lg: 0 10px 24px rgb(0 0 0 / 12%);
 $shadow-xl: 0 20px 40px rgb(0 0 0 / 15%);
 
-// Focus shadow
 $shadow-focus: 0 0 0 0.25rem rgb(13 110 253 / 25%);
 
 
@@ -206,7 +207,6 @@ $transition-base: all $transition-duration-base $transition-easing;
    9. Z-INDEX
    ========================================================= */
 
-// Bootstrap-inspired layering scale
 $z-index-base: 0;
 $z-index-dropdown: 1000;
 $z-index-sticky: 1020;
@@ -266,10 +266,11 @@ $focus-ring-color: rgb(13 110 253 / 25%);
    13. MEDIA & CONTENT
    ========================================================= */
 
-$aspect-ratio-square: 1 / 1;
-$aspect-ratio-landscape: 4 / 3;
-$aspect-ratio-wide: 16 / 9;
-$aspect-ratio-portrait: 3 / 4;
+// Keep ratios as CSS aspect-ratio values.
+$aspect-ratio-square: math.div(1, 1);
+$aspect-ratio-landscape: math.div(4, 3);
+$aspect-ratio-wide: math.div(16, 9);
+$aspect-ratio-portrait: math.div(3, 4);
 
 $content-width-sm: 40rem;
 $content-width-md: 48rem;
