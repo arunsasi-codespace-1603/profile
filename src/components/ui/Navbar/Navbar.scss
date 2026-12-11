@@ -115,6 +115,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    font-weight: 500;
 }
 
 .menu-list {
@@ -129,6 +130,7 @@
         font-size: calc($font-size-base * 2);
         font-weight: $font-weight-normal;
         position: relative;
+        font-weight: 500;
     }
 
     &__count {

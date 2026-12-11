@@ -1,0 +1,57 @@
+@use "../../styles/abstracts/mixins" as *;
+@use "../../styles/abstracts/variables" as *;
+
+.project-hero {
+    position: relative;
+    display: block;
+
+    &__container {
+        max-width: 900px;
+        margin-inline: auto;
+        text-align: center;
+        padding: 8vw 0px 8vw;
+    }
+
+    &__title {
+        font-family: $font-base-caption;
+        font-weight: $font-weight-normal;
+        font-size: $hero-title-clamp;
+    }
+}
+
+.all-projects {
+    // background-color: pink;
+    padding: 3vw 0px 4vw;
+
+    &__container {
+        // background-color: aqua;
+        padding-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    &__content {
+        font-size: 1.75rem;
+        font-weight: 400;
+    }
+
+    &__year {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    @include media-up(md) {
+        &__container {
+            flex-direction: row;
+            gap: 4rem;
+        }
+    }
+}
+
+.line-divider {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background-color: $gray-200;
+}
