@@ -84,7 +84,7 @@ $line-height-relaxed: 1.75;
 $letter-spacing-tight: -0.04em;
 $letter-spacing-normal: 0;
 $letter-spacing-wide: 0.05em;
-
+$hero-banner-clamp: clamp(2.2rem, 2.6rem + 8vw, 16rem);
 $hero-title-clamp: clamp(2.2rem, 2.6rem + 2.0vw, 10rem);
 $hero-line-height: 1.05;
 $hero-tracking: -0.03em;

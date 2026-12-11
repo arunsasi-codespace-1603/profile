@@ -7,11 +7,13 @@ import ProjectInfo from "../pages/ProjectInfo/ProjectInfo";
 import Projects from "../pages/Projects/Projects";
 import ScrollToTop from "../components/functions/ScrollToTop/ScrollToTop";
 
+import RoutePreloader from "../components/effects/PreLoader/RoutePreloader";
+
 const AppRoutes = () => {
     return (
         <BrowserRouter>
             <ScrollToTop />
-
+            <RoutePreloader />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
