@@ -8,11 +8,13 @@ import Navbar from "../../components/ui/Navbar/Navbar";
 import Footer from "../../components/ui/Footer/Footer";
 import FluidCanvas from "../../components/effects/FluidCanvas/FluidCanvas";
 import ImageGrid from "../../components/ui/ImageGrid/ImageGrid";
+import NoExperiance from "./NoExperiance/NoExperiance";
 
 import {
     fetchProfile,
     fetchExperience,
 } from "../../services/api";
+
 
 const About = () => {
     const [profile, setProfile] = useState(null);
@@ -38,6 +40,44 @@ const About = () => {
 
         loadAboutData();
     }, []);
+
+    const handleDownloadResume = async () => {
+        const url = profile?.resumeUrl;
+        if (!url) return;
+
+        // Add a timestamp to bypass browser & CDN cache
+        const separator = url.includes("?") ? "&" : "?";
+        const freshUrl = `${url}${separator}t=${Date.now()}`;
+
+        try {
+            if (freshUrl.includes("/image/upload/")) {
+                const downloadUrl = freshUrl.replace(
+                    "/image/upload/",
+                    "/image/upload/fl_attachment:Resume/"
+                );
+                window.location.href = downloadUrl;
+                return;
+            }
+
+            const response = await fetch(freshUrl, { cache: "no-store" });
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const blob = await response.blob();
+            const blobUrl = window.URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = "Resume.pdf";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            window.URL.revokeObjectURL(blobUrl);
+        } catch (error) {
+            console.error("Direct download failed:", error);
+            window.open(freshUrl, "_blank", "noopener,noreferrer");
+        }
+    }
 
     return (
         <div className="page-holder">
@@ -92,15 +132,7 @@ const About = () => {
                                     <button
                                         type="button"
                                         className="btn btn--primary"
-                                        onClick={() => {
-                                            if (profile?.resumeUrl) {
-                                                window.open(
-                                                    profile.resumeUrl,
-                                                    "_blank",
-                                                    "noopener,noreferrer"
-                                                );
-                                            }
-                                        }}
+                                        onClick={handleDownloadResume}
                                         disabled={!profile?.resumeUrl}
                                     >
                                         <span>
@@ -201,7 +233,7 @@ const About = () => {
                                         </div>
                                     ))
                                 ) : (
-                                    <p>No experience available. </p>
+                                    <NoExperiance />
                                 )}
                             </div>
                         </div>

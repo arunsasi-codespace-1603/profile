@@ -140,7 +140,7 @@ const Navbar = () => {
                     </div>
 
                     <a
-                        href="mailto:your-email@example.com"
+                        href="mailto:arunsasi8810@gmail.com.com"
                         className={`hover-link button-nav-connect ${isMenuOpen ? "hide" : ""
                             }`}
                         onClick={closeMenu}
